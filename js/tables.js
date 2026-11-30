@@ -305,7 +305,7 @@ function buildDistributorCard({ dist, products, bestByName, profitPct, qty }) {
             }
           </td>
           <td class="td-right price-cell" data-label="P. Unit.">${getPriceDisplay(unitPrice)}</td>
-          <td class="td-right price-cell sale-cell" data-label="Venta">${getPriceDisplay(saleTotal)}</td>
+          <td class="td-right price-cell sale-cell" data-label="Venta (x${qty})">${getPriceDisplay(saleTotal)}</td>
           <td class="td-right profit-cell ${profit >= 0 ? "profit-positive" : "profit-negative"}" data-label="Ganancia">${getPriceDisplay(profit)}</td>
         </tr>
       `;

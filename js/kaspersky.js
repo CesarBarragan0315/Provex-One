@@ -133,8 +133,19 @@ function bindEvents() {
     renderResults();
   });
 
+  elements.qtyInput?.addEventListener("focus", () => {
+    elements.qtyInput.select();
+  });
+
   elements.qtyInput?.addEventListener("input", () => {
-    state.qty = Math.max(1, parseInt(elements.qtyInput.value, 10) || 1);
+    state.qty = Math.min(9999, Math.max(1, parseInt(elements.qtyInput.value, 10) || 1));
+    renderResults();
+  });
+
+  elements.qtyInput?.addEventListener("blur", () => {
+    const qty = Math.min(9999, Math.max(1, parseInt(elements.qtyInput.value, 10) || 1));
+    state.qty = qty;
+    elements.qtyInput.value = String(qty);
     renderResults();
   });
 

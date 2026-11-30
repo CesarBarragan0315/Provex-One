@@ -183,11 +183,30 @@ function bindEvents() {
     }
   });
 
+  elements.catalog.addEventListener("focusin", (event) => {
+    if (event.target.matches("[data-acronis-quantity]")) {
+      event.target.select();
+    }
+  });
+
   elements.catalog.addEventListener("input", (event) => {
     if (!event.target.matches("[data-acronis-quantity]")) {
       return;
     }
-    const quantity = Math.max(0, Number(event.target.value) || 0);
+    const raw = Number(event.target.value);
+    const quantity = Number.isFinite(raw) ? Math.max(0, Math.floor(raw)) : 0;
+    state.quantities.set(event.target.dataset.acronisQuantity, quantity);
+    updateVisibleCalculations();
+    updateSummary();
+  });
+
+  elements.catalog.addEventListener("focusout", (event) => {
+    if (!event.target.matches("[data-acronis-quantity]")) {
+      return;
+    }
+    const raw = Number(event.target.value);
+    const quantity = Number.isFinite(raw) ? Math.max(0, Math.floor(raw)) : 0;
+    event.target.value = String(quantity);
     state.quantities.set(event.target.dataset.acronisQuantity, quantity);
     updateVisibleCalculations();
     updateSummary();

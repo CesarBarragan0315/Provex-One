@@ -304,6 +304,14 @@ function bindEvents() {
     }
   });
 
+  elements.qtyInput.addEventListener("blur", () => {
+    const qty = Math.max(1, parseInt(elements.qtyInput.value, 10) || 1);
+    elements.qtyInput.value = String(qty);
+    if (state.hasSearched) {
+      renderCurrentResults();
+    }
+  });
+
 }
 
 function handleCloudSectionTabClick(event) {
